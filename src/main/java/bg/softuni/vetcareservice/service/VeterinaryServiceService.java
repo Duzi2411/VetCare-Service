@@ -1,6 +1,7 @@
 package bg.softuni.vetcareservice.service;
 
 import bg.softuni.vetcareservice.entity.VeterinaryService;
+import bg.softuni.vetcareservice.exception.ResourceNotFoundException;
 import bg.softuni.vetcareservice.repository.VeterinaryServiceRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -49,7 +50,7 @@ public class VeterinaryServiceService {
     @Transactional(readOnly = true)
     public VeterinaryService getById(UUID id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Ветеринарната услуга не е намерена."
                 ));
     }
